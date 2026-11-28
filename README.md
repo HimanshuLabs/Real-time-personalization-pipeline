@@ -276,7 +276,7 @@ The Airflow DAG runs step 5. Start Airflow with `scripts/run_airflow.sh` from a 
 
 ### Synthetic events
 
-**The shop.** This pipeline is the live clickstream of the batch lakehouse's shop. Its users and catalogue come from `reference-data/shop_master/customers.csv` (497 customers) and `products.csv` (147 products: 138 active, 9 discontinued), a read-only export of its warehouse: the current SCD2 rows of `warehouse.dim_customer` and `warehouse.dim_product`, exported on 2026-11-18 from its `main` at `c1e117a`. The events therefore carry those customer IDs, names, cities, products and list prices; only the behaviour is simulated (no Faker). The producer loads both files once from `PROJECT1_ROOT` and exits 2 with a one-line error if a file or a required column is missing.
+**The shop.** This pipeline is the live clickstream of the batch lakehouse's shop. Its users and catalogue come from `reference-data/shop_master/customers.csv` (497 customers) and `products.csv` (147 products: 138 active, 9 discontinued), a read-only export of its warehouse: the current SCD2 rows of `warehouse.dim_customer` and `warehouse.dim_product`, exported on 2026-11-18 from its `main` at `360c254`. The events therefore carry those customer IDs, names, cities, products and list prices; only the behaviour is simulated (no Faker). The producer loads both files once from `PROJECT1_ROOT` and exits 2 with a one-line error if a file or a required column is missing.
 
 **Role next to the batch lakehouse.** This pipeline's events are live product behaviour, for personalization, ML and AI. The batch lakehouse's own web events are its marketing feed, which ties sessions to campaigns. Both share the same customers and products.
 
